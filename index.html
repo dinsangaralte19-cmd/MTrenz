@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTrenz - Shazam for Market Shifts</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="alert-container"></div>
+    <div class="glow-bg"></div>
+
+    <header class="glass-panel">
+        <div class="logo">
+            <span class="logo-icon">✨</span> MTrenz
+        </div>
+        <nav>
+            <a href="#home" class="active" data-target="home">Dashboard</a>
+            <a href="#explorer" data-target="explorer">Explorer</a>
+            <a href="#lab" data-target="lab">Lab</a>
+            <a href="#store" data-target="store">Store</a>
+            <a href="#about" data-target="about">About</a>
+        </nav>
+        <div class="search-container">
+            <input type="text" id="nl-search" placeholder="Ask e.g., 'Sustainable fashion in Europe?'">
+            <button id="search-btn">Ask AI</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Search Modal -->
+        <div id="search-result-modal" class="glass-panel hidden">
+            <div class="modal-header">
+                <h3>Trend Report Card</h3>
+                <button id="close-modal">&times;</button>
+            </div>
+            <div id="search-result-content"></div>
+        </div>
+
+        <!-- 1. Bento Dashboard -->
+        <section id="home" class="page-section active">
+            <div class="section-header">
+                <h2>Market Signals Dashboard</h2>
+                <div class="theme-indicator">System Status: <span class="status-dot"></span> <span id="current-mood">Neutral Stability</span></div>
+            </div>
+            
+            <div class="bento-grid">
+                <!-- Rising High -->
+                <div class="bento-card" data-mood="growth">
+                    <div class="card-header">
+                        <h3>📈 Rising High</h3>
+                        <span class="badge badge-green">+24% Activity</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-rising"></canvas>
+                    </div>
+                    <p class="trend-summary">Subscription Apps</p>
+                    <div class="insight-panel">
+                        <strong>So What?</strong> Consumers are shifting from ownership toward subscription-based lifestyle services.
+                    </div>
+                    <button class="action-btn">View Opportunity</button>
+                </div>
+
+                <!-- Fading Fast -->
+                <div class="bento-card" data-mood="volatile">
+                    <div class="card-header">
+                        <h3>📉 Fading Fast</h3>
+                        <span class="badge badge-red">-18% Relevance</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-fading"></canvas>
+                    </div>
+                    <p class="trend-summary">Hyper-Fast Fashion</p>
+                    <div class="insight-panel">
+                        <strong>So What?</strong> Regulatory pressure and Gen Z fatigue are eroding the fast fashion edge.
+                    </div>
+                    <button class="action-btn">Analyze Decline</button>
+                </div>
+
+                <!-- Stealth Growth -->
+                <div class="bento-card" data-mood="innovation">
+                    <div class="card-header">
+                        <h3>🌱 Stealth Growth</h3>
+                        <span class="badge badge-cyan">+12% Signals</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-stealth"></canvas>
+                    </div>
+                    <p class="trend-summary">Neuro-Wellness Tech</p>
+                    <div class="insight-panel">
+                        <strong>So What?</strong> Wearables are moving past fitness tracking into brain wave optimization.
+                    </div>
+                    <button class="action-btn">Track Trend</button>
+                </div>
+
+                <!-- Viral Momentum (Sentiment Map) -->
+                <div class="bento-card large-card" data-mood="innovation">
+                    <div class="card-header">
+                        <h3>🚀 Viral Momentum & Vibe Check</h3>
+                        <span class="badge badge-purple">Spiking Globally</span>
+                    </div>
+                    <div class="map-container" id="vibe-map-container">
+                        <div class="sentiment-map">
+                            <div class="glow-point positive pulse" style="top: 25%; left: 35%;" data-tooltip="Positive Opportunity: Clean Energy Mobility (85%)"></div>
+                            <div class="glow-point neutral" style="top: 60%; left: 55%;" data-tooltip="Neutral Trend: AI Prompt Engineering (45%)"></div>
+                            <div class="glow-point negative" style="top: 75%; left: 25%;" data-tooltip="Negative Frustration Gap: Housing Affordability (90%)"></div>
+                            <div class="glow-point positive pulse" style="top: 45%; left: 75%;" data-tooltip="Positive Opportunity: Immersive Entertainment (78%)"></div>
+                            <div class="glow-point neutral pulse" style="top: 20%; left: 85%;" data-tooltip="Neutral Trend: Creator Economy Tooling (60%)"></div>
+                        </div>
+                    </div>
+                    <p class="trend-summary">Spatial Computing UIs</p>
+                    <div class="insight-panel">
+                        <strong>So What?</strong> The physical and digital interface boundary is dissolving in consumer tech.
+                    </div>
+                    <button class="action-btn">Deep Dive</button>
+                </div>
+
+                <!-- Hype vs Substance -->
+                <div class="bento-card" data-mood="neutral">
+                    <div class="card-header">
+                        <h3>⚖️ Hype vs Substance</h3>
+                    </div>
+                    <div class="gauge-container" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <div class="gauge-bar" style="margin-bottom: 2rem;">
+                            <span class="gauge-label" style="top: -20px; left: 0;">Search Popularity (Hype)</span>
+                            <div class="gauge-fill hype" style="width: 85%;"></div>
+                            <span class="gauge-value" style="position: absolute; right: 5px; top: -20px; font-size: 0.75rem; color: var(--text-main);">85%</span>
+                        </div>
+                        <div class="gauge-bar">
+                            <span class="gauge-label" style="top: -20px; left: 0;">VC & Patents (Substance)</span>
+                            <div class="gauge-fill substance" style="width: 30%;"></div>
+                            <span class="gauge-value" style="position: absolute; right: 5px; top: -20px; font-size: 0.75rem; color: var(--text-main);">30%</span>
+                        </div>
+                    </div>
+                    <p class="trend-summary" style="margin-top: 20px;">Metaverse Real Estate</p>
+                    <div class="insight-panel">
+                        <strong>So What?</strong> Viral fad alert. Low real market signals like job demand compared to extreme search hype.
+                    </div>
+                    <button class="action-btn">Read Report</button>
+                </div>
+                
+                <!-- Consumer Shift -->
+                <div class="bento-card" data-mood="growth">
+                    <div class="card-header">
+                        <h3>🔄 Consumer Shift</h3>
+                        <span class="badge badge-green">Steady</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-shift"></canvas>
+                    </div>
+                    <p class="trend-summary">Asynchronous Social</p>
+                    <div class="insight-panel">
+                        <strong>So What?</strong> Users are moving away from live feeds toward shared curated artifacts.
+                    </div>
+                    <button class="action-btn">View Opportunity</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Lab -->
+        <section id="lab" class="page-section hidden">
+            <div class="section-header">
+                <h2>Trend-Colliding Lab</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Drag and drop two macro trends to synthesize new business opportunities.</p>
+            </div>
+            
+            <div class="lab-container glass-panel">
+                <div class="trends-pool">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-main);">Available Trends</h4>
+                    <div class="draggable-trend" draggable="true" data-trend="Remote Work">💻 Remote Work</div>
+                    <div class="draggable-trend" draggable="true" data-trend="Gourmet Coffee">☕ Gourmet Coffee</div>
+                    <div class="draggable-trend" draggable="true" data-trend="Micro-Mobility">🛴 Micro-Mobility</div>
+                    <div class="draggable-trend" draggable="true" data-trend="Pet Humanization">🐕 Pet Humanization</div>
+                    <div class="draggable-trend" draggable="true" data-trend="AI Companions">🤖 AI Companions</div>
+                    <div class="draggable-trend" draggable="true" data-trend="Van Life">🚐 Van Life</div>
+                </div>
+                
+                <div class="collision-zone">
+                    <div class="drop-zone" id="drop-1">Drop Trend A</div>
+                    <div class="plus-sign">+</div>
+                    <div class="drop-zone" id="drop-2">Drop Trend B</div>
+                </div>
+                
+                <div class="ai-output-area">
+                    <button id="synthesize-btn" disabled>Synthesize Data</button>
+                    <div id="lab-result" class="glass-panel hidden" style="margin-top: 1rem; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--neon-purple); display: flex; align-items: center; gap: 0.5rem;"><span class="logo-icon">✨</span> AI Output Card</h4>
+                        <div class="insight-panel" id="lab-insight" style="background: rgba(0,0,0,0.6); border-radius: 8px;"></div>
+                        <button class="action-btn" style="margin-top: 1rem; background: rgba(255,255,255,0.1);">Save to Playbook</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Store -->
+        <section id="store" class="page-section hidden">
+            <div class="section-header">
+                <h2>Idea Store & Pro Tools</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Monetize intelligence. Download exclusive trend playbooks.</p>
+            </div>
+            
+            <div class="store-grid">
+                <!-- Playbook 1 -->
+                <div class="store-card glass-panel">
+                    <div class="card-image playbook-bg-1">
+                        <div class="image-overlay">Trending</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Next-Gen Wellness Playbook</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Complete actionable playbook on mental health tech, recovery spaces, and digital detoxing strategies.</p>
+                        <div class="price-row">
+                            <span class="price">$49</span>
+                            <button class="buy-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Playbook 2 -->
+                <div class="store-card glass-panel">
+                    <div class="card-image playbook-bg-2"></div>
+                    <div class="card-content">
+                        <h3>Creator Economy 3.0</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Ownership and decentralization strategies for forward-thinking community builders and solopreneurs.</p>
+                        <div class="price-row">
+                            <span class="price">$79</span>
+                            <button class="buy-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pro Feature -->
+                <div class="pro-card glass-panel highlight-border">
+                    <div class="pro-badge">PRO AI</div>
+                    <h3 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Business Proposal Generator</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Turn any trend directly into a pitch deck outline, startup idea, and automated marketing strategy in 30 seconds.</p>
+                    <ul style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1.5rem; padding-left: 1.5rem; line-height: 2;">
+                        <li>Generate Startup Ideas</li>
+                        <li>Automated Cost Analysis</li>
+                        <li>GTM Marketing Strategies</li>
+                    </ul>
+                    <button class="action-btn pro-btn" style="margin-top: 2rem;">Upgrade to Pro - $29/mo</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Explorer -->
+        <section id="explorer" class="page-section hidden">
+            <div class="section-header">
+                <h2>Deep Trend Explorer</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Interactive temporal analytics dataset.</p>
+            </div>
+            <div class="glass-panel" style="padding: 5rem 2rem; text-align: center; border: 1px dashed var(--neon-cyan);">
+                <div class="pulse-ring" style="margin: 0 auto 2rem; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--neon-cyan); animation: pulse 2s infinite;"></div>
+                <h3 style="color: var(--neon-cyan); font-weight: 500;">Select a signal indicator from the dashboard to initiate deep scan.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">System awaiting input vectors...</p>
+            </div>
+        </section>
+
+        <!-- 5. About -->
+        <section id="about" class="page-section hidden">
+            <div class="section-header">
+                <h2>About MTrenz</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">We decode the future.</p>
+            </div>
+            <div class="glass-panel" style="padding: 4rem; text-align: center; max-width: 800px; margin: 0 auto;">
+                <h3 style="color: var(--neon-purple); margin-bottom: 1.5rem; font-size: 2.5rem; letter-spacing: -1px;">The Shazam for Market Shifts</h3>
+                <p style="color: var(--text-muted); font-size: 1.15rem; line-height: 1.8; margin-bottom: 3rem;">
+                    MTrenz translates complex global data into simple action plans in plain English. We combine alternative data scraping, venture capital tracking, and consumer sentiment analysis to give you the signal through the noise.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 4rem;">
+                    <div>
+                        <h4 style="color: var(--text-main); font-size: 2.5rem; margin-bottom: 0.5rem;">12M+</h4>
+                        <span style="color: var(--neon-cyan); font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Data Points Daily</span>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--text-main); font-size: 2.5rem; margin-bottom: 0.5rem;">85%</h4>
+                        <span style="color: var(--neon-green); font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Predictive Accuracy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
